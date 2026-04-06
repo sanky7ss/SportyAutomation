@@ -1,0 +1,31 @@
+While writing these tests, I focused on validating not just whether the API works, but also whether it returns meaningful and correct data.
+
+1. Checking if the API is reachable
+The first thing I verified was whether the API is responding properly.
+For this, I checked the status code and made sure it returns 200, which confirms the request was successful.
+
+2. Verifying the response format
+It’s important to ensure the structure of the response doesn’t break.
+So I checked:
+
+The response is a list (array)
+It is not empty
+Each object contains expected fields like name, country, and web_pages
+
+This helps catch any unexpected changes in the API contract.
+
+3. Validating the actual data (not just structure)
+Instead of only checking keys, I also verified if the data itself is correct.
+For example, when I pass a specific country (like India or Australia), I ensured that all returned records actually belong to that country.
+
+4. Using multiple inputs (parameterization concept)
+To avoid writing repetitive tests, I used multiple country inputs in the same test logic.
+This helps improve coverage without increasing code size and makes the tests easier to maintain.
+
+5. Handling edge cases
+I also tested how the API behaves when given invalid input.
+When a non-existent country is passed, the API correctly returns an empty list instead of failing — which is expected behavior.
+
+6. Checking response time
+Finally, I added a basic performance check to ensure the API responds within a reasonable time (under 2 seconds).
+This helps catch any obvious performance issues.
